@@ -1,0 +1,455 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Reminder System - Login</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'img/FaviconRP.png '%}" rel="icon">
+  <link href="{% static 'img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{%static 'vendor/bootstrap/css/bootstrap.min.css'%}" rel="stylesheet">
+  <link href="{%static 'vendor/bootstrap-icons/bootstrap-icons.css'%}" rel="stylesheet">
+  <link href="{%static 'vendor/aos/aos.css'%}" rel="stylesheet">
+  <link href="{%static 'vendor/glightbox/css/glightbox.min.css'%}" rel="stylesheet">
+  <link href="{%static 'vendor/swiper/swiper-bundle.min.css'%}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{%static 'css/main.css'%}" rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------------------------------------------------------------------------
+    Login Page Styling
+    =============================================================================================================================== */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+    }
+
+    body {
+        width: 100%;
+        min-height: 100vh;
+        background: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        padding: 120px 0 50px;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        background: linear-gradient(135deg, #008374 0%, #00a896 100%);
+    }
+
+    /* Login Container */
+    .login-container {
+        width: 100%;
+        max-width: 450px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px 30px;
+        margin: 20px;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h2 {
+        color: #008374;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .login-header p {
+        color: #666;
+        font-size: 14px;
+    }
+
+    /* Form Elements */
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .form-group input {
+        width: 100%;
+        height: 50px;
+        padding: 0 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s;
+    }
+
+    .form-group input:focus {
+        border-color: #008374;
+        box-shadow: 0 0 0 3px rgba(0, 131, 116, 0.2);
+        outline: none;
+    }
+
+    .form-group i {
+        position: absolute;
+        right: 15px;
+        top: 40px;
+        color: #999;
+    }
+
+    /* Remember & Forgot */
+    .login-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0;
+        font-size: 14px;
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+    }
+
+    .remember-me input {
+        margin-right: 8px;
+    }
+
+    .forgot-password a {
+        color: #008374;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .forgot-password a:hover {
+        color: #00695c;
+        text-decoration: underline;
+    }
+
+    /* Submit Button */
+    .login-button {
+        width: 100%;
+        padding: 12px;
+        background: #008374;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+
+    .login-button:hover {
+        background: #00695c;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 131, 116, 0.3);
+    }
+
+    /* Divider */
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+        color: #999;
+        font-size: 14px;
+    }
+
+    .divider::before, .divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .divider::before {
+        margin-right: 15px;
+    }
+
+    .divider::after {
+        margin-left: 15px;
+    }
+
+    /* Sign Up Link */
+    .signup-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .signup-link a {
+        color: #008374;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+
+    .signup-link a:hover {
+        color: #00695c;
+        text-decoration: underline;
+    }
+
+    /* Alert Messages */
+    .alert {
+        border-radius: 8px;
+        margin-bottom: 20px;
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .login-container {
+            padding: 30px 20px;
+        }
+        
+        .login-header h2 {
+            font-size: 24px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        main {
+            padding: 100px 0 30px;
+        }
+        
+        .login-container {
+            margin: 10px;
+            padding: 25px 15px;
+        }
+        
+        .login-options {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .forgot-password {
+            margin-top: 10px;
+        }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="header" class="header fixed-top">
+    <div class="topbar d-flex align-items-center">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-envelope d-flex align-items-center"><a
+              href="mailto:manishgawas.sits.comp@gmail.com">manishgawas.sits.comp@gmail.com</a></i>
+          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+91 9607990069</span></i>
+        </div>
+        <div class="social-links d-none d-md-flex align-items-center">
+          <a href="https://www.whatsapp.com/" target="_blank" class="whatsapp"><i class="bi bi-whatsapp"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/manish-gawas-53b181258/" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div><!-- End Top Bar -->
+
+    <div class="branding d-flex align-items-cente">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="{% url 'home' %}" class="logo d-flex align-items-center">
+          <h1 class="sitename" style="font-size:larger;"><img src="{% static 'img/FaviconRP.png' %}" alt="Logo"> Reminder System Portal
+          </h1>
+          <span>.</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'home' %}" class="active">Home<br></a></li>
+            <li><a href="{% url 'problem_statement' %}">Problem Statement</a></li>
+            <li class="dropdown"><a href="#services"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="{% url 'task_management' %}">Task Management</a></li>
+                <li><a href="{% url 'automated_reminders' %}">Automated Reminders</a></li>
+                <li><a href="{% url 'recurring_events' %}">Recurring Events</a></li>
+                <li><a href="{% url 'personalized_notifications' %}">Personalized Notifications</a></li>
+              </ul>
+            </li>
+            <li><a href="{% url 'registration_form' %}">Register</a></li>
+            <li><a href="{% url 'login_form' %}">Login</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="login-container">
+      <div class="login-header">
+        <h2>Welcome</h2>
+        <p>Please login to access your account</p>
+      </div>
+
+      {% if messages %}
+        {% for x in messages %}
+        <div id="myAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
+          <strong style="color:red;">{{x}}</strong>
+          <button type="button" class="close" data-bs-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% endfor %}
+      {% endif %}
+
+      <form action="{% url 'login_form' %}" method="POST" name="login_form">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          <i class="bi bi-envelope"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          <i class="bi bi-lock"></i>
+        </div>
+
+        <div class="login-options">
+          <div class="remember-me">
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember">Remember me</label>
+          </div>
+          <div class="forgot-password">
+            <a href="#">Forgot password?</a>
+          </div>
+        </div>
+
+        <button type="submit" class="login-button">Login</button>
+
+        <div class="divider">OR</div>
+
+        <div class="signup-link">
+          Don't have an account? <a href="{% url 'registration_form' %}">Sign up</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer id="footer" class="footer accent-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="{% url 'home' %}"  class="logo d-flex align-items-center">
+            <span class="sitename">Reminder System</span>
+          </a>
+          <p>Cras fermentum odio eu feugiat lide par naso tierra. Justo eget nada terra videa magna derita valies darta
+            donna mare fermentum iaculis eu non diam phasellus.</p>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#services">Services</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="{% url 'task_management' %}">Task Management</a></li>
+            <li><a href="{% url 'automated_reminders' %}">Automated Reminders</a></li>
+            <li><a href="{% url 'recurring_events' %}">Recurring Events</a></li>
+            <li><a href="{% url 'personalized_notifications' %}">Personalized Notifications</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+          <h4>Contact Us</h4>
+          <p>Sinhgad Institute of Technology and Science, Narhe</p>
+          <p>Pune, Maharashtra 411041</p>
+          <p>India</p>
+          <p class="mt-4"><strong>Phone:</strong> <span>+91 9607990069</span></p>
+          <div  href="mailto:manishgawas.sits.comp@gmail.com">
+            <p><strong>Email:</strong><i><a
+              href="mailto:manishgawas.sits.comp@gmail.com"> manishgawas.sits.comp@gmail.com</a></i></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{%static 'vendor/bootstrap/js/bootstrap.bundle.min.js'%}"></script>
+  <script src="{%static 'vendor/php-email-form/validate.js'%}"></script>
+  <script src="{%static 'vendor/aos/aos.js'%}"></script>
+  <script src="{%static 'vendor/glightbox/js/glightbox.min.js'%}"></script>
+  <script src="{%static 'vendor/swiper/swiper-bundle.min.js'%}"></script>
+  <script src="{%static 'vendor/purecounter/purecounter_vanilla.js'%}"></script>
+  <script src="{%static 'vendor/imagesloaded/imagesloaded.pkgd.min.js'%}"></script>
+  <script src="{%static 'vendor/isotope-layout/isotope.pkgd.min.js'%}"></script>
+
+  <!-- Main JS File -->
+  <script src="{%static 'js/main.js'%}"></script>
+
+  <script>
+    // Function to dismiss the alert after a specified duration
+    function dismissAlert() {
+        var alertDiv = document.getElementById('myAlert');
+        if (alertDiv) {
+            alertDiv.classList.add('fade');
+            setTimeout(function() {
+                alertDiv.style.display = 'none';
+            }, 3000); // 3 seconds
+        }
+    }
+
+    // Automatically dismiss the alert after 3 seconds
+    setTimeout(dismissAlert, 3000);
+  </script>
+</body>
+</html>

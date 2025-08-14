@@ -1,0 +1,466 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Reminder System - Registration Form</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'img/FaviconRP.png' %}" rel="icon">
+  <link href="{% static 'img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+  <link href="{% static 'css/registration_form.css' %}" rel="stylesheet">
+
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap');
+
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #008374, #00bfa5);
+        color: #333;
+        min-height: 100vh;
+    }
+
+    /* Main Content Styling */
+    main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 100px 20px;
+        margin-top: 50px;
+    }
+
+    /* Registration Form Container */
+    .registration-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .title {
+        font-size: 2rem;
+        color: white;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    .registration_form {
+        width: 100%;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+    }
+
+    .registration_form h3 {
+        font-size: 1.8rem;
+        color: #008374;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    /* Form Elements */
+    .user-details {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .input_box {
+        width: calc(50% - 10px);
+        margin-bottom: 1.2rem;
+    }
+
+    @media (max-width: 584px) {
+        .input_box {
+            width: 100%;
+        }
+    }
+
+    .input_box span {
+        display: block;
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 0.5rem;
+    }
+
+    .input_box input {
+        width: 100%;
+        height: 45px;
+        padding: 0 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .input_box input:focus {
+        border-color: #008374;
+        box-shadow: 0 0 8px rgba(0, 131, 116, 0.2);
+        outline: none;
+    }
+
+    /* Gender Selection */
+    .gender-details {
+        margin: 1.5rem 0;
+    }
+
+    .gender-title {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        color: #555;
+    }
+
+    .category {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: space-between;
+    }
+
+    .category label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+        border: 2px solid #ddd;
+        position: relative;
+    }
+
+    input[type="radio"] {
+        display: none;
+    }
+
+    input[type="radio"]:checked + label .dot {
+        border-color: #008374;
+    }
+
+    input[type="radio"]:checked + label .dot::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #008374;
+    }
+
+    /* Submit Button */
+    .button {
+        margin-top: 2rem;
+    }
+
+    .button input[type="submit"] {
+        width: 100%;
+        padding: 0.8rem;
+        background: #008374;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .button input[type="submit"]:hover {
+        background: #00695c;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 131, 116, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .registration_form {
+            padding: 20px;
+        }
+
+        .category {
+            flex-direction: column;
+            gap: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        main {
+            padding: 50px 10px;
+        }
+
+        .registration_form h3 {
+            font-size: 1.5rem;
+        }
+    }
+  </style>
+
+</head>
+
+<body>
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-envelope d-flex align-items-center"><a
+              href="mailto:manishgawas.sits.comp@gmail.com">manishgawas.sits.comp@gmail.com</a></i>
+          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+91 9607990069</span></i>
+        </div>
+        <div class="social-links d-none d-md-flex align-items-center">
+          <a href="https://www.whatsapp.com/" target="_blank" class="whatsapp"><i class="bi bi-whatsapp"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/manish-gawas-53b181258/" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div><!-- End Top Bar -->
+
+    <div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="{% url 'home' %}" class="logo d-flex align-items-center">
+          <h1 class="sitename" style="font-size:larger;"><img src="{% static 'img/FaviconRP.png' %}" alt="Logo"> Reminder System Portal
+          </h1>
+          <span>.</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="#hero" class="active">Home<br></a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="{% url 'problem_statement' %}">Problem Statement</a></li>
+            <li class="dropdown"><a href="#services"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="{% url 'task_management' %}">Task Management</a></li>
+                <li><a href="{% url 'automated_reminders' %}">Automated Reminders</a></li>
+                <li><a href="{% url 'recurring_events' %}">Recurring Events</a></li>
+                <li><a href="{% url 'personalized_notifications' %}">Personalized Notifications</a></li>
+                
+              </ul>
+            </li>
+            <li><a href="{% url 'registration_form' %}">Register</a></li>
+            <li><a href="{% url 'login_form' %}">Login</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+  <main>
+    <div class="registration-container">
+      <center>
+
+        {% for x in messages %}
+
+        <h5> 
+            
+          <div id="myAlert" class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong style="color:green;">{{x}}</strong>
+            <button type="button" class="close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        
+        <script>
+            // Function to dismiss the alert after a specified duration
+            function dismissAlert() {
+                var alertDiv = document.getElementById('myAlert');
+                if (alertDiv) {
+                    alertDiv.classList.add('fade');
+                    setTimeout(function() {
+                        alertDiv.style.display = 'none';
+                    }, 1000); // Change 1000 to the desired duration in milliseconds (e.g., 3000 for 3 seconds)
+                }
+            }
+        
+            // Automatically dismiss the alert after 3 seconds (adjust the time as needed)
+            setTimeout(dismissAlert, 3000); // 3000 milliseconds = 3 seconds
+        </script>
+        
+                            
+        </h5>
+
+        {% endfor %}
+
+      </center>
+      <!-- Registration form -->
+      <div class="registration_form">
+        <h3>Register Now</h3>
+        <form action="{% url 'registration_form' %}" method="POST" name ="registration_form">
+          {% csrf_token %}
+          <div class="user-details">
+            <!-- Input for Full Name -->
+            <div class="input_box">
+              <span class="details">Full Name</span>
+              <input name="name" type="text" placeholder="Enter your name" required>
+            </div>
+            <!-- Input for Username -->
+            <div class="input_box">
+              <span class="details">Username</span>
+              <input name="username" type="text" placeholder="Enter your username" required>
+            </div>
+            <!-- Input for Email -->
+            <div class="input_box">
+              <span class="details">Email</span>
+              <input name="email" type="email" placeholder="Enter your email" required>
+            </div>
+            <!-- Input for Phone Number -->
+            <div class="input_box">
+              <span class="details">Phone Number</span>
+              <input name="phone" type="tel" placeholder="Enter your number" required>
+            </div>
+            <!-- Input for Password -->
+            <div class="input_box">
+              <span class="details">Password</span>
+              <input name="password" type="password" placeholder="Enter your password" required>
+            </div>
+          </div>
+          <div class="gender-details">
+            <span class="gender-title">Gender</span>
+            <div class="category">
+              <!-- Radio buttons for gender selection -->
+              <div>
+                <input type="radio" name="gender" value="M" id="dot-1" {% if form.gender.value == 'M' %}checked{% endif %}>
+                <label for="dot-1">
+                  <span class="dot one"></span>
+                  <span class="gender">Male</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="gender" value="F" id="dot-2" {% if form.gender.value == 'F' %}checked{% endif %}>
+                <label for="dot-2">
+                  <span class="dot two"></span>
+                  <span class="gender">Female</span>
+                </label>
+              </div>
+              <div>
+                <input name="gender" type="radio" name="gender" id="dot-3">
+                <label for="dot-3">
+                  <span class="dot three"></span>
+                  <span class="gender">Prefer not to say</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <!-- Submit button -->
+          <div class="button">
+            <input type="submit" value="Register">
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="footer accent-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="{% url 'home' %}"  class="logo d-flex align-items-center">
+            <span class="sitename">Reminder System</span>
+          </a>
+          <p>Cras fermentum odio eu feugiat lide par naso tierra. Justo eget nada terra videa magna derita valies darta
+            donna mare fermentum iaculis eu non diam phasellus.</p>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#services">Services</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="{% url 'task_management' %}">Task Management</a></li>
+            <li><a href="{% url 'automated_reminders' %}">Automated Reminders</a></li>
+            <li><a href="{% url 'recurring_events' %}">Recurring Events</a></li>
+            <li><a href="{% url 'personalized_notifications' %}">Personalized Notifications</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+          <h4>Contact Us</h4>
+          <p>Sinhgad Institute of Technology and Science, Narhe</p>
+          <p>Pune, Maharashtra 411041</p>
+          <p>India</p>
+          <p class="mt-4"><strong>Phone:</strong> <span>+91 9607990069</span></p>
+          <div  href="mailto:manishgawas.sits.comp@gmail.com">
+            <p><strong>Email:</strong><i><a
+              href="mailto:manishgawas.sits.comp@gmail.com"> manishgawas.sits.comp@gmail.com</a></i></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    </div>
+  
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

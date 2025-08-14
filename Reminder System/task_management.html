@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Reminder System - Task Management</title>
+    <meta content="" name="description" />
+    <meta content="" name="keywords" />
+
+    <!-- Favicons -->
+    <link href="assets/img/FaviconRP.png" rel="icon" />
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Vendor CSS Files -->
+    <link
+      href="assets/vendor/bootstrap/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link
+      href="assets/vendor/glightbox/css/glightbox.min.css"
+      rel="stylesheet"
+    />
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+
+    <!-- Main CSS File -->
+    <link href="assets/css/main.css" rel="stylesheet" />
+    <link href="assets/css/task_management.css" rel="stylesheet" />
+  </head>
+
+  <body class="index-page">
+    <header id="header" class="header fixed-top">
+      <div class="topbar d-flex align-items-center">
+        <div
+          class="container d-flex justify-content-center justify-content-md-between"
+        >
+          <div class="contact-info d-flex align-items-center">
+            <i class="bi bi-envelope d-flex align-items-center"
+              ><a href="mailto:manishgawas.sits.comp@gmail.com"
+                >manishgawas.sits.comp@gmail.com</a
+              ></i
+            >
+            <i class="bi bi-phone d-flex align-items-center ms-4"
+              ><span>+91 9607990069</span></i
+            >
+          </div>
+          <div class="social-links d-none d-md-flex align-items-center">
+            <a href="https://www.whatsapp.com/" target="_blank" class="whatsapp"
+              ><i class="bi bi-whatsapp"></i
+            ></a>
+            <a href="https://www.facebook.com/" target="_blank" class="facebook"
+              ><i class="bi bi-facebook"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              class="instagram"
+              ><i class="bi bi-instagram"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/manish-gawas-53b181258/"
+              target="_blank"
+              class="linkedin"
+              ><i class="bi bi-linkedin"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <!-- End Top Bar -->
+
+      <div class="branding d-flex align-items-cente">
+        <div
+          class="container position-relative d-flex align-items-center justify-content-between"
+        >
+          <a href="index.html" class="logo d-flex align-items-center">
+            <!-- Uncomment the line below if you also wish to use an image logo -->
+            <!-- <img src="assets/img/logo.png" alt=""> -->
+            <h1 class="sitename" style="font-size: larger">
+              <img src="assets/img/FaviconRP.png" alt="Logo" /> Reminder System
+              Portal
+            </h1>
+            <span>.</span>
+          </a>
+
+          <nav id="navmenu" class="navmenu">
+            <ul>
+              <li>
+                <a href=index.html class="active">Home<br /></a>
+              </li>
+              <li><a href="problem_statement.html">Problem Statement</a></li>
+              <li class="dropdown">
+                <a href="#services"
+                  ><span>Services</span>
+                  <i class="bi bi-chevron-down toggle-dropdown"></i
+                ></a>
+                <ul>
+                  <li><a href="task_management.html">Task Management</a></li>
+                  <li>
+                    <a href="automated_reminders.html">Automated Reminders</a>
+                  </li>
+                  <li><a href="recurring_events.html">Recurring Events</a></li>
+                  <li>
+                    <a href="personalized_notifications.html">Personalized Notifications</a>
+                  </li>
+                  
+                  
+                </ul>
+              </li>
+              <li><a href="#registration_form">Register</a></li>
+              <li><a href="#login">Login</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <section id="task_management" class="task_management section">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title"><h2>Task Management</h2></div>
+          <div class="container">
+            <div class="row gy-4">
+              <div class="col-lg-4 col-md-6">
+                <div
+                  class="service-item position-relative"
+                  data-aos="fade-up"
+                  data-aos-delay="100"
+                >
+                  <div class="icon"><i class="bi bi-check-circle"></i></div>
+                  <h4 class="title"><a href="">Create Tasks</a></h4>
+                  <p class="description">Easily create and manage your tasks</p>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-6">
+                <div
+                  class="service-item position-relative"
+                  data-aos="fade-up"
+                  data-aos-delay="200"
+                >
+                  <div class="icon"><i class="bi bi-calendar-check"></i></div>
+                  <h4 class="title"><a href="">Set Deadlines</a></h4>
+                  <p class="description">Set deadlines and get reminders</p>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-6">
+                <div
+                  class="service-item position-relative"
+                  data-aos="fade-up"
+                  data-aos-delay="300"
+                >
+                  <div class="icon"><i class="bi bi-people"></i></div>
+                  <h4 class="title"><a href="">Collaborate</a></h4>
+                  <p class="description">Collaborate with your team</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-5">
+            <div class="col-lg-6">
+              <h3>Features</h3>
+              <ul>
+                <li>Task creation and management</li>
+                <li>Deadline setting and reminders</li>
+                <li>Team collaboration</li>
+                <li>Task prioritization</li>
+                <li>Progress tracking</li>
+              </ul>
+            </div>
+            <div class="col-lg-6">
+              <h3>Benefits</h3>
+              <ul>
+                <li>Increased productivity</li>
+                <li>Better time management</li>
+                <li>Enhanced team collaboration</li>
+                <li>Reduced stress</li>
+                <li>Improved task visibility</li>
+              </ul>
+            </div>
+          </div>
+          <div class="row mt-5">
+            <div class="col-lg-12">
+              <h3>How It Works</h3>
+              <p>
+                Our task management system allows you to create tasks, set
+                deadlines, and collaborate with your team. You can prioritize
+                tasks, track progress, and receive reminders to ensure that
+                nothing falls through the cracks. With our system, you can
+                manage your tasks efficiently and stay on top of your work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="footer accent-background">
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-5 col-md-12 footer-about">
+            <a href="index.html" class="logo d-flex align-items-center">
+              <span class="sitename">Reminder System</span>
+            </a>
+            <p>
+              Cras fermentum odio eu feugiat lide par naso tierra. Justo eget
+              nada terra videa magna derita valies darta donna mare fermentum
+              iaculis eu non diam phasellus.
+            </p>
+            <div class="social-links d-flex mt-4">
+              <a href=""><i class="bi bi-twitter-x"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <div id="services" class="col-lg-2 col-6 footer-links">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a href="task_management.html">Task Management</a></li>
+              <li>
+                <a href="automated_reminders.html">Automated Reminders</a>
+              </li>
+              <li><a href="recurring_events.html">Recurring Events</a></li>
+              <li>
+                <a href="personalized_notifications.html"
+                  >Personalized Notifications</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div
+          id="contact" class="col-lg-3 col-md-12 footer-contact text-center text-md-start"
+          >
+            <h4>Contact Us</h4>
+            <p>Sinhgad Institute of Technology and Science, Narhe</p>
+            <p>Pune, Maharashtra 411041</p>
+            <p>India</p>
+            <p class="mt-4">
+              <strong>Phone:</strong> <span>+91 9607990069</span>
+            </p>
+            <p><strong>Email:</strong> <span>manishgawas.sits.comp@gmail.com</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container copyright text-center mt-4">
+        <p>
+          © <span>Copyright</span>
+          <strong class="px-1 sitename">Manish Gawas</strong>
+          <span>All Rights Reserved</span>
+        </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
+
